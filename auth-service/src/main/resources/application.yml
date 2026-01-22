@@ -1,0 +1,37 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+
+  datasource:
+    # Changed DB name to match your config
+    url: jdbc:postgresql://localhost:5432/video_platform_auth
+    username: postgres
+    password: postgres # Ensure this is your actual local Postgres password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # CRITICAL CHANGE: 'update' allows Hibernate to create the 'users' table for you.
+      # 'validate' crashes the app if the table doesn't exist yet.
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # TEMPORARILY DISABLED (We will enable these later)
+  flyway:
+    enabled: false
+  # data:
+  #   redis: ...
+  # kafka: ...
+
+jwt:
+  # Added a default secret for dev so it doesn't crash on startup
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  access-token-expiration: 900000
+  refresh-token-expiration: 604800000

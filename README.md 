@@ -1,0 +1,43 @@
+# Video Platform - Microservices Backend
+
+Enterprise-grade video processing platform built with Spring Boot microservices.
+
+## Architecture
+
+- **Auth Service** (8081) - JWT authentication & authorization
+- **Upload Service** (8082) - Video upload & storage orchestration
+- **Metadata Service** (8083) - Video lifecycle & metadata management
+- **Analytics Service** (8084) - Watch analytics & engagement metrics
+- **Processing Worker** (Python) - FFmpeg transcoding, HLS, thumbnails, AI captions
+
+## Tech Stack
+
+- Spring Boot 3.2
+- PostgreSQL
+- Redis
+- Kafka
+- MinIO/S3
+- Docker
+
+## Getting Started
+
+### Prerequisites
+- JDK 21
+- Docker & Docker Compose
+- Maven 3.9+
+
+### Local Development
+```bash
+# Start infrastructure
+docker-compose up -d
+
+# Run auth service
+cd auth-service
+mvn spring-boot:run
+```
+
+## Service Ports
+- Auth: 8081
+- Upload: 8082
+- Metadata: 8083
+- Analytics: 8084
